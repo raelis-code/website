@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2 class="logo">MyPortfolio</h2>
+
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button id="darkMode">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Home -->
+        <section id="home" class="hero">
+            <div class="hero-text">
+                <p class="welcome">BIENVENUE SUR MON PORTFOLIO</p>
+                <h1>Bonjour, je suis <span>Marie</span></h1>
+                <h2>Étudiante & UI/UX Designer</h2>
+                <p>
+                    Je crée des interfaces modernes, simples et
+                    agréables à utiliser.
+                </p>
+
+                <a href="#projects" class="btn">Voir mes projets</a>
+            </div>
+
+            <div class="hero-card">
+                <div class="avatar">M</div>
+                <h3>Creative Designer</h3>
+                <p>UI/UX • Web • Design</p>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <h2 class="section-title">À propos de moi</h2>
+
+            <div class="about">
+                <div>
+                    <h3>Qui suis-je ?</h3>
+                    <p>
+                        Je suis une étudiante passionnée par le développement
+                        web et le design UI/UX. J'aime transformer des idées
+                        en interfaces web modernes et intuitives.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Formation :</strong> BCA</p>
+                    <p><strong>Domaine :</strong> Informatique</p>
+                    <p><strong>Spécialité :</strong> UI/UX & Web</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2 class="section-title">Mes compétences</h2>
+
+            <div class="skills-container">
+                <div class="skill">
+                    <h3>🎨 UI/UX Design</h3>
+                    <p>Figma, Prototypage, Wireframes</p>
+                </div>
+
+                <div class="skill">
+                    <h3>💻 Développement Web</h3>
+                    <p>HTML, CSS, JavaScript, React</p>
+                </div>
+
+                <div class="skill">
+                    <h3>🐳 DevOps</h3>
+                    <p>Git, GitHub, Jenkins, Docker</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2 class="section-title">Mes projets</h2>
+
+            <div class="projects-container">
+
+                <div class="project">
+                    <div class="project-icon">🍔</div>
+                    <h3>FoodExpress</h3>
+                    <p>
+                        Application de livraison de nourriture avec
+                        une interface moderne.
+                    </p>
+                    <span>UI/UX • Web</span>
+                </div>
+
+                <div class="project">
+                    <div class="project-icon">🎓</div>
+                    <h3>Student Connect</h3>
+                    <p>
+                        Plateforme permettant aux étudiants de communiquer
+                        et de rejoindre des communautés.
+                    </p>
+                    <span>React • UI/UX</span>
+                </div>
+
+                <div class="project">
+                    <div class="project-icon">🛒</div>
+                    <h3>Online Grocery</h3>
+                    <p>
+                        Site de courses en ligne avec catalogue,
+                        panier et recherche.
+                    </p>
+                    <span>HTML • CSS • JavaScript</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2 class="section-title">Contactez-moi</h2>
+
+            <form id="contactForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Votre nom"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Votre email"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    placeholder="Votre message"
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn">
+                    Envoyer le message
+                </button>
+
+            </form>
+
+            <p id="formMessage"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 MyPortfolio — Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
