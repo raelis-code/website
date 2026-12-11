@@ -4,7 +4,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+
     container_name: myportfolio
+
     ports:
-      - "8081:80"
+      - "127.0.0.1:8081:80"
+
     restart: unless-stopped
+

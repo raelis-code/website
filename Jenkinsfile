@@ -6,6 +6,13 @@ pipeline {
         timestamps()
     }
 
+    environment {
+        EC2_HOST = '54.196.154.250'
+        EC2_USER = 'ubuntu'
+        SSH_KEY = '/var/lib/jenkins/.ssh/aws_deploy'
+        REMOTE_DIR = '/home/ubuntu/myportfolio'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -20,32 +27,57 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Prepare AWS Directory') {
             steps {
-                sh 'docker compose build'
+                sh '''
+                    ssh -i "$SSH_KEY" \
+                    -o BatchMode=yes \
+                    "$EC2_USER@$EC2_HOST" \
+                    "mkdir -p $REMOTE_DIR"
+                '''
             }
         }
 
-        stage('Deploy Application') {
+        stage('Copy Application to AWS') {
             steps {
-                sh 'docker compose up -d --remove-orphans'
+                sh '''
+                    scp -i "$SSH_KEY" \
+                    Dockerfile docker-compose.yml \
+                    index.html style.css script.js \
+                    "$EC2_USER@$EC2_HOST:$REMOTE_DIR/"
+                '''
             }
         }
 
-        stage('Test Application') {
+        stage('Deploy on AWS') {
             steps {
-                sh 'curl --fail --retry 10 --retry-delay 2 http://localhost:8081/'
+                sh '''
+                    ssh -i "$SSH_KEY" \
+                    "$EC2_USER@$EC2_HOST" \
+                    "cd $REMOTE_DIR && docker compose up -d --build --remove-orphans"
+                '''
+            }
+        }
+
+        stage('Verify AWS Deployment') {
+            steps {
+                sh '''
+                    ssh -i "$SSH_KEY" \
+                    "$EC2_USER@$EC2_HOST" \
+                    "docker ps && curl -fsS http://127.0.0.1:8081/ >/dev/null"
+                '''
             }
         }
     }
 
     post {
         success {
-            echo 'MyPortfolio deployed successfully!'
+            echo 'MyPortfolio successfully deployed on AWS EC2!'
         }
 
         failure {
-            echo 'Pipeline failed. Check the console output.'
+            echo 'AWS deployment failed. Check Console Output.'
         }
     }
 }
+
